@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pipecat-greenpt"
+version = "0.1.0"
+license = "MIT"
+license-files = ["LICENSE"]
+description = "Pipecat streaming LLM service for the GreenPT EU API"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pipecat-ai>=1.19,<2"]
+
+[project.optional-dependencies]
+test = ["openai==3.76.1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pipecat_greenpt"]
+
+[project.urls]
+Repository = "https://github.com/Green-PT/pipecat-greenpt"
