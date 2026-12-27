@@ -2,6 +2,8 @@
 
 `GreenPTLLMService` adds GreenPT chat completions to Pipecat's text LLM stage. It uses the EU API at `https://api.greenpt.ai/v1`. Pipecat handles message formatting, response frames, interruption and client cleanup. The GreenPT team maintains this integration. We used AI assistance for development and testing.
 
+[Watch the 52-second live API demo](live-demo.mp4) · [Run the airport example](examples/airport.py)
+
 | Model ID | Default reasoning effort for voice turns |
 | --- | --- |
 | `deepseek-v4.1-flash-1214` | `none` |
@@ -46,7 +48,18 @@ The next command sends a **billable** request. Omit `GREENPT_MODEL` to use the D
 GREENPT_MODEL=glm-5.4 .venv/bin/python examples/chat.py
 ```
 
-Tested with Python 3.12, Pipecat 1.19.0 and OpenAI Python 3.76.1 using mocked transport. No authenticated inference or audio device was used.
+## Live EU API demo
+
+The [recording](live-demo.mp4) shows actual Pipecat text frames, an interruption, a fresh reply and a tool call for each model. DeepSeek starts at 00:00 and GLM-5.4 at 00:26. Playback is slowed for readability. The flight and the local gate lookup are fictional.
+
+On December 27, 2026, both models accepted a `developer` message and streamed replies through GreenPT’s EU endpoint. In a separate session at `reasoning_effort="high"`, each model called `get_gate`. Pipecat’s context aggregators preserved the assistant tool call and its result. Both models answered the next user message with gate B4. This run used Python 3.12.12, Pipecat 1.19.0 and OpenAI Python 3.76.1. It tested the text pipeline only.
+
+With `GREENPT_API_KEY` set, choose one of the following **billable** commands. Each run is designed to make five requests.
+
+```bash
+.venv/bin/python examples/airport.py --live deepseek-v4.1-flash-1214
+.venv/bin/python examples/airport.py --live glm-5.4
+```
 
 ## Reproduce the offline interruption demonstration
 
